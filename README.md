@@ -12,7 +12,7 @@ The complete Thugil Designs storefront with direct website checkout, a server-si
 
 ## Quick deployment
 
-1. Create/select a Supabase project. Apply the SQL migration in `supabase/migrations/` using the Supabase SQL Editor or CLI. Create a restricted login role and grant membership in `thugil_backend` (see **HOSTING-STEPS.txt**).
+1. The production Supabase schema, restricted role and original catalog were prepared. For a new database only, apply the migrations in `supabase/migrations/` in order. Activate the prepared `thugil_app` role with a unique password when deploying the PHP backend (see **HOSTING-STEPS.txt**).
 2. Deploy this repository to PHP hosting with HTTPS, PHP 8.2+, PDO PostgreSQL, and outbound access to Supabase. This is **not** a GitHub Pages-only website; the PHP API must run on a server.
 3. Copy `config.example.php` to `thugil-config.php` **outside public_html**, configure the database Session pooler/direct connection, SSL root certificate, and unique initial admin password. Never commit the filled file.
 4. Use `php server/database-check.php` to verify access, then open `https://YOUR-DOMAIN/#admin`, log in, and test checkout from another browser.

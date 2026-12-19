@@ -47,8 +47,9 @@ jobs:
           psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "alter system set ssl=on"
           psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "select pg_reload_conf()"
           psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "create role anon nologin; create role authenticated nologin; create role service_role nologin;"
-          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/20261219000100_thugil_store.sql
-          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "create role thugil_app login password 'ephemeral-test-user-only' in role thugil_backend;"
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/20261219055757_thugil_store.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/20261219055856_thugil_app_role.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "alter role thugil_app login password 'ephemeral-test-user-only';"
           test "$(psql -h localhost -U postgres -d postgres -Atc "select has_schema_privilege('anon','thugil_private','usage') or has_schema_privilege('authenticated','thugil_private','usage')")" = f
       - name: Run database integration test
         env:

@@ -9,16 +9,19 @@ A customer places an order directly on the site. No WhatsApp order-sending step 
 - Back up public_html and any existing orders first. Older browser-only and JSON-server orders
   are not automatically copied into Supabase. Export old admin CSV and back up private state.json
   if you already deployed the earlier PHP version. Arrange a controlled migration if needed.
-- Select a Supabase project. Use its SQL Editor to apply:
-  supabase/migrations/20261219000100_thugil_store.sql
-  This creates a dedicated private schema (thugil_private), store_settings and orders tables,
-  restricted backend role, indexes and RLS policies. Do not add thugil_private to exposed API schemas.
-  Only run the migration once per project; do not reset an existing production database.
-- Create a least-privilege LOGIN role in the Supabase SQL Editor. Replace the placeholder with
-  a unique secret you generate locally; do not paste this secret in Git, chat, HTML or screenshots:
-      CREATE ROLE thugil_app LOGIN PASSWORD 'REPLACE_WITH_YOUR_UNIQUE_STRONG_PASSWORD';
-      GRANT thugil_backend TO thugil_app;
-  Do not reuse an older role or change an existing role without checking what it is used for.
+- For the existing thugildesigns Supabase project: both migrations and the four-product
+  seed catalog have already been applied. Do not run the migrations again on that project.
+  For a NEW database only, run these files in order or use the Supabase CLI migration workflow:
+  supabase/migrations/20261219055757_thugil_store.sql
+  supabase/migrations/20261219055856_thugil_app_role.sql
+  They create the private schema (thugil_private), store_settings and orders tables,
+  RLS policies, indexes, and disabled least-privilege application role.
+  Do not add thugil_private to exposed API schemas or reset an existing production database.
+- Activate the prepared restricted application role only when configuring the PHP server.
+  In the Supabase SQL Editor replace the placeholder with a strong unique password generated
+  locally; do not paste that secret in Git, chat, HTML or screenshots:
+      ALTER ROLE thugil_app WITH LOGIN PASSWORD 'REPLACE_WITH_YOUR_UNIQUE_STRONG_PASSWORD';
+  The thugil_app role already inherits thugil_backend; do not grant broader permissions.
 - In Supabase > Connect > Session pooler copy the exact host (port 5432) and project reference.
   For the custom role use thugil_app.PROJECT_REF as the username with the pooler, or thugil_app
   for a direct connection. Do NOT use the transaction pooler on port 6543.

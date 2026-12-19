@@ -1,10 +1,6 @@
-Verification performed during package preparation:
-- Inline storefront JavaScript and service worker passed Node syntax checks in the earlier
-  website-order update and were rechecked for this Supabase-based package.
-- Existing frontend checkout and dashboard logic passed a Node VM test using a mocked API:
-  server failure retains cart, retry reuses checkout key, success shows order confirmation,
-  new order appears in dashboard state and triggers unread alert and toast.
-- PHP and PostgreSQL runtimes were unavailable in the local build environment. The Supabase
-  migration, PHP database adapter, SQL privileges, GitHub Actions workflow, actual hosting
-  deployment and live email/WhatsApp/push delivery are NOT verified yet.
-- CI and a disposable PostgreSQL integration test are included. Run them before production.
+Database setup verification:
+- Supabase project created in Mumbai on the free plan and reported ACTIVE_HEALTHY.
+- Both schema migrations applied and recorded in Supabase migration history. The four original products were seeded; no test or customer orders were created.
+- Row-level security is enabled on both tables. Anonymous, authenticated, and Data API service-role clients lack private schema access. The restricted application role has inherited table access but LOGIN is disabled until the host is configured.
+- Supabase security advisor returned no findings. Two unused-index informational notices were expected for a new, empty orders table.
+- Previous GitHub integration workflow passed against a disposable PostgreSQL database. The actual PHP hosting connection and third-party notification delivery still require private configuration and production testing.
