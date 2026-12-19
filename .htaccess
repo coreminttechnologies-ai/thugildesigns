@@ -1,0 +1,9 @@
+Options -Indexes
+DirectoryIndex index.html
+<FilesMatch "^(config(?:\.example)?\.php|thugil-config\.php|\.env(?:\..*)?|composer\.(json|lock)|HOSTING-STEPS\.txt)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:server|vendor|supabase|\.git|\.github)(?:/|$) - [F,L]
+</IfModule>

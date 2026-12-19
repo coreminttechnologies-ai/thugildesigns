@@ -1,0 +1,110 @@
+{
+ "updated": "19 December 2026",
+ "settings": {
+  "shop": "Thugil Designs by Rekha",
+  "owner": "Rekhapriyadharshini",
+  "phone": "+91 93610 39078",
+  "whatsapp": "+91 93610 39078",
+  "email": "rekhapriyadharsinisalem@gmail.com",
+  "address": "Online store",
+  "hours": "10 AM to 7 PM",
+  "gstin": "33EIQPR2257N1ZI",
+  "jurisdiction": "Tamil Nadu, India",
+  "delivery": 80,
+  "freeAbove": 3000,
+  "codEnabled": true,
+  "upi": "",
+  "upiName": "",
+  "payLink": ""
+ },
+ "cats": [
+  "Salwars",
+  "Kurtis",
+  "Co-ords",
+  "Ethnic wear"
+ ],
+ "policies": {
+  "privacy": "## About this policy\nThis policy explains how {{shop}} (\"we\", \"us\") handles your personal information when you use this website. Last updated {{updated}}.\n\n## What we collect\nWhen you place an order or send an enquiry we ask for:\n- Your name, mobile number and email address\n- Your delivery address, city and PIN code\n- The items you ordered and your chosen payment method\n\nWe never ask for card numbers, UPI PINs or bank passwords on this website.\n\n## How your details reach us\nWhen you place an order, your order and delivery details are stored on our website server so authorized store staff can process it. Your cart, wishlist and recent orders are also saved in your browser on your own device. Clearing browser data removes those local copies but does not delete the order record on our server. Order alerts may include the order reference, total and payment method via email, WhatsApp and browser notifications.\n\n## How we use your information\n- To confirm, pack, ship and invoice your order\n- To contact you about your order, delivery or an exchange\n- To answer your questions\n- To meet our legal and tax obligations\n\nWe do not sell your information, and we do not send marketing messages unless you ask us to.\n\n## Who else sees it\n- WhatsApp (Meta), our email provider and browser push services may carry order alerts or messages under their own privacy policies.\n- Courier partners receive your name, phone number and address so they can deliver your parcel.\n- If you pay online, your UPI app, bank or payment provider processes the payment under its own policy.\n\nWe share nothing else with third parties, except where the law requires it.\n\n## How long we keep it\nWe keep order and invoice records for as long as accounting and tax rules require. Other messages are deleted when we no longer need them.\n\n## Your choices\nYou can ask us to correct or delete your personal information, or to stop contacting you, by writing to {{email}} or messaging {{whatsapp}} on WhatsApp. We will reply within a reasonable time, subject to records we must keep by law.\n\n## Children\nThis website is meant for adults. We do not knowingly collect information from children.\n\n## Contact\n{{shop}}, {{address}}\nEmail: {{email}}\nPhone and WhatsApp: {{whatsapp}}\nHours: {{hours}}",
+  "terms": "## Using this website\nLast updated {{updated}}. By browsing or ordering from this website you agree to these terms. If you do not agree, please do not place an order.\n\n## About us\nThis website is run by {{shop}} ({{owner}}), an online-only business. GSTIN: {{gstin}}. Contact us at {{email}} or on WhatsApp at {{whatsapp}}.\n\n## Products and prices\n- All prices are in Indian Rupees.\n- We take care to show colours accurately, but colours can look different on different screens, and prints and handwork can vary slightly from piece to piece.\n- We may change prices, products and offers at any time. The price shown when you place your order is the price that applies to it.\n- A product or size marked out of stock cannot be ordered.\n\n## How an order is accepted\nPlacing an order on this website submits an order request directly to our store. We will review it and contact you to confirm it. We may decline or cancel an order, for example when an item has just sold out or we cannot deliver to the address. If we cancel an order that you have already paid for, we refund the full amount.\n\n## Payment\nYou can pay online by UPI, card or net banking using the details we share, or by cash on delivery where it is offered. For online payment, share payment proof with us and your order number if requested. We pack your order once we have received the payment.\n\n## Shipping, returns and refunds\nDelivery is covered in our Shipping policy. Exchanges, returns and refunds are covered in our Returns and refunds policy. Both are part of these terms.\n\n## Your responsibilities\nPlease give us a correct delivery address and a working phone number, and check your order summary before placing it.\n\n## Intellectual property\nThe logo, name, photographs and text on this website belong to {{shop}}. Please do not copy or reuse them without our written permission.\n\n## Limit of liability\nWe take care to keep this website accurate and available, but we cannot promise that it will always be free of errors or interruptions. To the extent the law allows, our liability for any order is limited to the amount you paid for it.\n\n## Disputes\nThese terms are governed by the laws of India. Courts in {{jurisdiction}} have jurisdiction over any dispute, after you have first tried to settle it with us by writing to {{email}}.\n\n## Changes\nWe may update these terms from time to time. The version on this page, with the date shown above, applies to your order.",
+  "shipping": "## Where we deliver\nLast updated {{updated}}. We deliver across India through courier partners. We do not ship outside India at the moment.\n\n## Processing time\nWe pack your order and hand it to the courier within 2 to 4 business days after we confirm it (and, for online payments, after we receive your payment). Made-to-order or custom-stitched pieces can take longer, and we will tell you the time when you order.\n\n## Delivery time\nAfter dispatch, delivery usually takes 3 to 7 business days depending on your location. Remote areas, festivals, weather and courier delays can add time.\n\n## Delivery charges\nA delivery charge of {{delivery}} applies to each order. Delivery is free on orders of {{freeAbove}} or more. The charge is shown in your cart and at checkout before you place your order.\n\n## Tracking\nWhen your order is dispatched we message you on WhatsApp with the courier name, tracking number and dispatch date.\n\n## Cash on delivery\nWhere cash on delivery is offered, you pay the courier when the parcel arrives. We may call or message you to confirm a cash on delivery order before we dispatch it.\n\n## Wrong or incomplete address\nPlease check your address and PIN code carefully. If a parcel comes back to us because of a wrong address, or because nobody accepted it, we will contact you to send it again, and the delivery charge for the second attempt is payable by you.\n\n## Damaged or wrong parcels\nPlease record a short unboxing video when you open your parcel. If an item is damaged, defective or not what you ordered, message us within 48 hours of delivery with the video and photos so that we can put it right quickly. See our Returns and refunds policy.\n\n## Questions\nWrite to {{email}} or message {{whatsapp}} on WhatsApp, {{hours}}.",
+  "returns": "## Our promise\nLast updated {{updated}}. We want you to love what you wear. If something is not right, we will exchange it or refund you as set out below.\n\n## Exchange and return window\nYou can ask for an exchange or a return within 7 days of delivery.\n\n## What we accept\n- The wrong item, size or colour was delivered\n- The item is damaged or has a manufacturing defect\n- The size does not fit (we exchange it for another size, subject to availability)\n\n## What we cannot accept\n- Items that have been worn, washed, altered or stained\n- Items without their original tags and packing\n- Custom-stitched or made-to-measure pieces, unless they arrive defective\n- Jewellery and accessories once worn, for hygiene reasons (defects are still covered)\n- Requests made after the 7-day window\n\nSmall differences between your screen and the real colour, and the normal slight irregularities of handwork, block prints and bandhani, are not defects.\n\n## How to request one\n- Message us on WhatsApp at {{whatsapp}} or email {{email}} within 7 days of delivery.\n- Send your order number, a short unboxing video and clear photos that show the problem.\n- We will reply within 1 to 2 business days and tell you the next step.\n\nPlease do not send anything back until we confirm your request.\n\n## Return shipping\nIf the mistake is ours (wrong, damaged or defective item), we arrange the pick-up or pay the return shipping. For size exchanges and other returns, you pay the return shipping, and we cover the delivery of the exchanged piece.\n\n## Refunds\n- Once we receive and check the item, we approve your refund or exchange within 2 business days.\n- Refunds go back to the payment method you used, or to your UPI ID or bank account for cash on delivery orders, within 5 to 7 business days of approval.\n- Delivery charges are refunded only when the mistake is ours.\n- If the size you want is not available for an exchange, we refund you.\n\n## Cancelling an order\nYou can cancel before your order is dispatched by messaging us on WhatsApp. We refund any online payment in full within 5 to 7 business days. Once an order is dispatched, the return rules above apply.\n\n## Contact\n{{shop}}\nEmail: {{email}}\nWhatsApp: {{whatsapp}}\nHours: {{hours}}"
+ },
+ "products": [
+  {
+   "id": "p1",
+   "name": "Red mirror-work angrakha kurti set",
+   "cat": "Kurtis",
+   "price": 2490,
+   "mrp": 2990,
+   "img": "img/p1.jpg",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "off": [],
+   "soldOut": false,
+   "featured": true,
+   "desc": "Red angrakha-style kurti with mirror work on the yoke and gota-lace trim on the sleeves and hem. Comes with matching pants and a zari-striped banarasi dupatta."
+  },
+  {
+   "id": "p2",
+   "name": "Pink angrakha kurti set with banarasi dupatta",
+   "cat": "Kurtis",
+   "price": 2690,
+   "mrp": 3290,
+   "img": "img/p2.jpg",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "off": [],
+   "soldOut": false,
+   "featured": true,
+   "desc": "Pink angrakha-style kurti with mirror work on the yoke and a lace-trimmed hem, paired with a floral zari banarasi dupatta."
+  },
+  {
+   "id": "p3",
+   "name": "Magenta bandhani mirror-work kurti set",
+   "cat": "Ethnic wear",
+   "price": 2890,
+   "mrp": 3490,
+   "img": "img/p3.jpg",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "off": [],
+   "soldOut": false,
+   "featured": true,
+   "desc": "Magenta kurti with a mirror-work medallion at the neckline, a bandhani-style print and a border-print dupatta."
+  },
+  {
+   "id": "p4",
+   "name": "Navy bandhani mirror-work kurti set",
+   "cat": "Ethnic wear",
+   "price": 2890,
+   "mrp": 3490,
+   "img": "img/p4.jpg",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "off": [],
+   "soldOut": false,
+   "featured": true,
+   "desc": "Navy kurti in the same cut, with a gold-toned mirror medallion, a bandhani-style print and a matching border-print dupatta."
+  }
+ ]
+}

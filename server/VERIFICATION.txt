@@ -1,0 +1,10 @@
+Verification performed during package preparation:
+- Inline storefront JavaScript and service worker passed Node syntax checks in the earlier
+  website-order update and were rechecked for this Supabase-based package.
+- Existing frontend checkout and dashboard logic passed a Node VM test using a mocked API:
+  server failure retains cart, retry reuses checkout key, success shows order confirmation,
+  new order appears in dashboard state and triggers unread alert and toast.
+- PHP and PostgreSQL runtimes were unavailable in the local build environment. The Supabase
+  migration, PHP database adapter, SQL privileges, GitHub Actions workflow, actual hosting
+  deployment and live email/WhatsApp/push delivery are NOT verified yet.
+- CI and a disposable PostgreSQL integration test are included. Run them before production.

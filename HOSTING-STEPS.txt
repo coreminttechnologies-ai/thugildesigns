@@ -1,0 +1,125 @@
+THUGIL DESIGNS — WEBSITE ORDERS & AUTOMATIC OWNER ALERTS
+=====================================================
+This update replaces the static WhatsApp order process with a PHP API and Supabase PostgreSQL database.
+Your original storefront design, products, images, cart, policies, sales reports and invoices are retained.
+A customer places an order directly on the site. No WhatsApp order-sending step or admin copy/paste is required.
+
+1. SUPABASE DATABASE & WEBSITE INSTALLATION
+--------------------------------------------
+- Back up public_html and any existing orders first. Older browser-only and JSON-server orders
+  are not automatically copied into Supabase. Export old admin CSV and back up private state.json
+  if you already deployed the earlier PHP version. Arrange a controlled migration if needed.
+- Select a Supabase project. Use its SQL Editor to apply:
+  supabase/migrations/20261219000100_thugil_store.sql
+  This creates a dedicated private schema (thugil_private), store_settings and orders tables,
+  restricted backend role, indexes and RLS policies. Do not add thugil_private to exposed API schemas.
+  Only run the migration once per project; do not reset an existing production database.
+- Create a least-privilege LOGIN role in the Supabase SQL Editor. Replace the placeholder with
+  a unique secret you generate locally; do not paste this secret in Git, chat, HTML or screenshots:
+      CREATE ROLE thugil_app LOGIN PASSWORD 'REPLACE_WITH_YOUR_UNIQUE_STRONG_PASSWORD';
+      GRANT thugil_backend TO thugil_app;
+  Do not reuse an older role or change an existing role without checking what it is used for.
+- In Supabase > Connect > Session pooler copy the exact host (port 5432) and project reference.
+  For the custom role use thugil_app.PROJECT_REF as the username with the pooler, or thugil_app
+  for a direct connection. Do NOT use the transaction pooler on port 6543.
+  Download the database SSL root certificate from your Supabase dashboard's Database Settings.
+- Choose a PHP-capable web hosting plan with PHP 8.2+, pdo_pgsql, and HTTPS. Confirm outbound
+  access to the Supabase database on port 5432. This project cannot be deployed solely to GitHub Pages.
+- Deploy the repository or extract the project ZIP into public_html, including .htaccess.
+  Keep index.html, api.php, config.example.php, server/, supabase/, data/, img/, sw.js and composer.json.
+  GitHub stores source code; PHP hosting executes it. Exclude .git and developer test files from
+  public hosting when deploying through Git. Never upload credentials or customer backups.
+- Copy config.example.php to a NEW private file called thugil-config.php BESIDE public_html,
+  not inside it. If your folder structure differs set a server-side THUGIL_CONFIG environment
+  variable to the absolute path to this private config file.
+  Set db_host, db_port (5432), db_name (postgres), db_user, db_password and db_sslrootcert
+  (absolute path without spaces to the downloaded root certificate, outside public_html).
+  Set initial_admin_password to a unique password of at least 12 characters and site_url to
+  your HTTPS store URL ending in /. The config file MUST remain outside the web root.
+- Use the PHP CLI: php server/database-check.php from the installed project directory.
+  This checks database access and seeds your original store catalog if it has not been seeded.
+  Open https://YOUR-DOMAIN/#admin and sign in with the configured password. After the first
+  successful login clear initial_admin_password from the private config; the hash is saved
+  in Supabase. Change admin passwords under Store details. Use HTTPS only.
+- Orders appear automatically when customers check out. Orders and Alerts refresh approximately
+  every three seconds. Admin edits also persist in Supabase. Customer history is accessible from
+  the original device; the owner dashboard is accessible from different authorized browsers.
+- Back up the Supabase database using the provider's appropriate backup/export tools. Protect
+  customer data and never commit database dumps to Git.
+
+2. EMAIL ALERTS (SERVER SETUP REQUIRED)
+-------------------------------------
+By default, owner email and WhatsApp recipient use the contact details already in Store details.
+Override email_to or wa_to in the private thugil-config.php if a different owner destination is needed.
+No credentials are embedded in this package.
+
+Recommended: authenticated SMTP
+- Use the hosting terminal/SSH with Composer: cd /path/to/public_html && composer install --no-dev
+  (Requires the PHP extensions requested by Composer, including curl, openssl, mbstring as applicable).
+- In the private thugil-config.php set email_mode to smtp, email_from to your verified sender mailbox, and smtp_host,
+  smtp_port, smtp_secure, smtp_user, smtp_password to your mail provider's actual values.
+- If the host expressly supports PHP mail(), you can instead set email_mode to mail and set email_from.
+  SMTP is recommended for deliverability. Set up sender verification/SPF/DKIM per your mail provider.
+- You will receive a short order reference, total, payment method and link to the admin if site_url is set.
+  Alerts show provider acceptance, not confirmation that a recipient has read an email.
+
+3. WHATSAPP BUSINESS ALERTS (META CLOUD API REQUIRED)
+---------------------------------------------------
+- A normal wa.me link or personal WhatsApp account cannot send website alerts automatically.
+  Configure a WhatsApp Business Platform Cloud API sender with permission to send messages.
+  Use a suitable separate recipient WhatsApp number and opt it in to the business messages.
+- In Meta WhatsApp Manager create/submit an appropriate template for approval. Example body:
+    New website order {{1}}. Total: {{2}}. Payment method: {{3}}.
+    Open your store dashboard to review the order.
+  Use positional body variables exactly in that order (order number, total, payment method).
+  The template name and language must match what was approved. Meta determines template eligibility.
+- In the private thugil-config.php set wa_token (a valid authorized server-side access token with messaging permissions),
+  wa_phone_number_id (sender phone number ID, not the phone number), wa_api_version (your active API
+  version, such as the value shown in your Meta app documentation), wa_template, wa_language
+  and wa_to (if the Store details WhatsApp number is not the opted-in owner recipient).
+- PHP cURL is required. Do not share access tokens. Renew/rotate the token as required.
+- A provider acceptance status does not guarantee delivery; check your WhatsApp Manager if messages fail.
+
+4. DASHBOARD & BROWSER PUSH
+---------------------------
+- Dashboard alerts work automatically after checkout, while the dashboard is signed in and open.
+- To enable desktop notifications with the admin page open, use Alerts > Enable browser notifications
+  and allow permission in the browser. This works without additional Composer setup if supported.
+- OPTIONAL true Web Push when the dashboard/tab is closed (requires HTTPS, a compatible browser and
+  the Composer dependencies). Run php server/vapid.php from the website directory once.
+  Copy publicKey and privateKey to vapid_public and vapid_private in the private thugil-config.php; set vapid_subject to
+  a contact such as mailto:owner@example.com. Keep the private key confidential; don't regenerate
+  keys unless you intend to re-enroll all devices.
+- Sign in on each trusted owner device, open Alerts > Enable browser notifications, allow permission.
+  Use Disable background push before disposing of a device. A password change removes stored
+  subscriptions, so re-enable them on the trusted owner devices. Some browsers restrict background
+  delivery or require installation as a home-screen web app; test your actual device.
+- Background push notifications contain minimal order reference and total; customer details remain in admin.
+
+5. RELIABLE ALERT DELIVERY / CRON
+---------------------------------
+A new order and unread dashboard notification are saved in Supabase before attempting third-party delivery.
+The server attempts configured channels at checkout; unsuccessful alerts remain visible and retry.
+Set up a recurring hosting cron task (every minute if permitted, otherwise the shortest supported interval):
+  /path/to/php /absolute/path/to/public_html/server/notify.php
+Use the PHP CLI path supplied by your hosting plan. The CLI worker does not expose a web endpoint.
+Retries back off; after repeated failures use Alerts > Retry pending alerts after correcting setup.
+Never send test orders with real customer data. Repeated delivery attempts can occasionally cause
+duplicate provider alerts if a provider accepted a request but the response was lost.
+
+6. VERIFY BEFORE ACCEPTING REAL ORDERS
+--------------------------------------
+- Optional command-line smoke test before clearing the configured initial password: php server/smoke-test.php (in-memory; does not send notifications).
+- Open admin on one device and storefront on another/incognito. Select an in-stock item, use
+  a fake customer name/address and an email you control, choose COD, accept policies and Place order.
+- Confirm the site displays Order placed successfully and an order number WITHOUT opening WhatsApp.
+- Confirm the same order appears automatically under Admin > Orders and Alerts.
+- Confirm email/WhatsApp reach the store owner and browser push appears, after configuring each channel.
+- Update order status, then open My orders on the customer device for the latest status.
+- Test an invalid price/stock change and network failure; the website must not claim order success without
+  a server response. Repeated identical checkout requests use one order reference.
+- Test that /api.php?action=dashboard requires admin login, and that the private schema is not exposed through the Supabase Data API and the config
+  is outside the web root.
+- This update does not add a payment gateway or automatically verify payment. The existing UPI/payment
+  link & COD options remain; online and COD orders begin with payment pending until reviewed.
+- Inventory is still availability/size based, not quantity-reservation based. Confirm actual stock before accepting.

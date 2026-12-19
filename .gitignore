@@ -1,0 +1,21 @@
+# Runtime secrets, credentials, backups, and dependencies
+/config.php
+/thugil-config.php
+/.env
+/.env.*
+!/.env.example
+/vendor/
+/node_modules/
+*.pem
+*.key
+*.cer
+*.crt
+*.sql.gz
+*.dump
+*.sqlite
+state.json
+state-*
+*.lock.json
+*.log
+*.zip
+.DS_Store

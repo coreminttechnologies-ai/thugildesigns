@@ -1,0 +1,62 @@
+name: Store checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ephemeral-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PHP and PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y php-cli php-pgsql postgresql-client
+          find . -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check JavaScript
+        run: |
+          python3 -c "from pathlib import Path; Path('/tmp/store.js').write_text(Path('index.html').read_text().split('<script>')[-1].split('</script>')[0])"
+          node --check /tmp/store.js
+          node --check sw.js
+      - name: Configure ephemeral test database with TLS
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+          PGPASSWORD: ephemeral-ci-only
+          CI_CERT_PATH: ${{ runner.temp }}/thugil-test.crt
+          CI_KEY_PATH: ${{ runner.temp }}/thugil-test.key
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -keyout "$CI_KEY_PATH" -out "$CI_CERT_PATH" -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost"
+          docker cp "$CI_CERT_PATH" "$PG_CONTAINER:/tmp/thugil-test.crt"
+          docker cp "$CI_KEY_PATH" "$PG_CONTAINER:/tmp/thugil-test.key"
+          docker exec -u root "$PG_CONTAINER" sh -c 'chown postgres:postgres /tmp/thugil-test.* && chmod 600 /tmp/thugil-test.key'
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "alter system set ssl_cert_file='/tmp/thugil-test.crt'"
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "alter system set ssl_key_file='/tmp/thugil-test.key'"
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "alter system set ssl=on"
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "select pg_reload_conf()"
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "create role anon nologin; create role authenticated nologin; create role service_role nologin;"
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/20261219000100_thugil_store.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "create role thugil_app login password 'ephemeral-test-user-only' in role thugil_backend;"
+          test "$(psql -h localhost -U postgres -d postgres -Atc "select has_schema_privilege('anon','thugil_private','usage') or has_schema_privilege('authenticated','thugil_private','usage')")" = f
+      - name: Run database integration test
+        env:
+          THUGIL_CONFIG: ${{ runner.temp }}/thugil-config.php
+          CI_CERT_PATH: ${{ runner.temp }}/thugil-test.crt
+          THUGIL_TEST_DATABASE: "1"
+        run: |
+          php -r '$c=require "config.example.php";$c["db_host"]="localhost";$c["db_user"]="thugil_app";$c["db_password"]="ephemeral-test-user-only";$c["db_sslrootcert"]=getenv("CI_CERT_PATH");$c["initial_admin_password"]="ephemeral-admin-only";file_put_contents(getenv("THUGIL_CONFIG"),"<?php return ".var_export($c,true).";");'
+          php server/smoke-test.php
+          php server/integration-test.php
+          php server/database-check.php
