@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {place} from '../supabase/functions/thugil-api/logic.mjs';
+const catalog=JSON.parse(await readFile(new URL('../data/store.json',import.meta.url),'utf8'));
+const p=catalog.products.find(p=>!p.soldOut);
+const body={requestId:'1'.repeat(32),accessToken:'2'.repeat(64),items:[{id:p.id,size:p.sizes.find(s=>!p.off.includes(s))||'',qty:1}],customer:{name:'Test Customer',phone:'9999999999',email:'test@example.test',address:'Test',city:'Test',pin:'123456'},method:'cod',agree:true,expectedTotal:p.price+(p.price>=catalog.settings.freeAbove?0:catalog.settings.delivery)};
+const make=()=>({catalog,orders:{},ordersRev:0,passwordHash:'configured'});
+test('checkout prices on server and retries are idempotent',async()=>{const s=make();const a=await place(s,body,()=>''),b=await place(s,body,()=> '');assert.equal(a.order.no,b.order.no);assert.equal(a.order.total,body.expectedTotal);assert.equal(a.created,true);assert.equal(b.created,false);assert.equal(s.ordersRev,1);assert.equal(a.order.accessHash,undefined);assert.equal(a.order.alert,undefined);assert.equal(Object.values(s.orders)[0].alert.channels.email.status,'Setup required')});
+test('wrong total and unset password rejected',async()=>{await assert.rejects(place(make(),{...body,expectedTotal:1},()=>''),{status:409});await assert.rejects(place({...make(),passwordHash:''},body,()=>''),{status:503})});

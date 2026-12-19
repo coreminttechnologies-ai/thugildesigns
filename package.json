@@ -1,0 +1,6 @@
+{
+  "name": "thugildesigns-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node scripts/build-cloudflare.mjs", "test": "node --test cloudflare/*.test.mjs", "deploy": "npm run build && npx wrangler deploy" }
+}
