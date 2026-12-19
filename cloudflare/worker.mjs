@@ -19,7 +19,7 @@ export default {
     upstream.search = url.search;
     const h = new Headers({'x-thugil-proxy':env.THUGIL_PROXY_SECRET,'x-thugil-client-ip':req.headers.get('cf-connecting-ip')||'unknown','x-thugil-site':url.origin});
     for (const key of ['cookie','content-type','x-thugil-request']) if(req.headers.has(key))h.set(key,req.headers.get(key));
-    if (env.ADMIN_INITIAL_PASSWORD) h.set('x-thugil-initial-password',encodeURIComponent(env.ADMIN_INITIAL_PASSWORD));
+    if (env.ADMIN_INITIAL_PASSWORD && url.searchParams.get('action')==='login') h.set('x-thugil-initial-password',encodeURIComponent(env.ADMIN_INITIAL_PASSWORD));
     try {
       const r=await fetch(upstream,{method:req.method,headers:h,body:req.method==='POST'?req.body:undefined,redirect:'manual'});
       if (r.status>=300 && r.status<400) return err('Store service unavailable.',502);

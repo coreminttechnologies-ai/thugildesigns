@@ -1,0 +1,16 @@
+name: Cloudflare checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run build
+      - run: node --check supabase/functions/thugil-api/logic.mjs
+      - run: test -f dist/index.html && test ! -f dist/api.php && test ! -d dist/server && test ! -d dist/supabase
